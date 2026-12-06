@@ -30,7 +30,7 @@ Chatbot asisten akademik berbasis **Python (FastAPI)** dan **Gemini AI** untuk m
    ```bash
    python run.py
    ```
-   *(Di Windows, bisa juga klik `start_server.bat` setelah menginstall `requirements.txt`.)*
+   *(Di Windows, bisa juga klik 2x `start_server.bat` setelah menginstall `requirements.txt`.)*
 
 4. **Buka di browser:**
    Akses `http://127.0.0.1:8000`
