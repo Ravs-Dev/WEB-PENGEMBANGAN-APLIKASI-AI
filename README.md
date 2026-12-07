@@ -1,36 +1,26 @@
-# UBBG Academyc Assistent
+# UBBG AI Assistant
 
-Chatbot asisten akademik berbasis **Python (FastAPI)** dan **Gemini AI** untuk membantu mahasiswa maupun calon mahasiswa **Universitas Bina Bangsa Getsempena (UBBG)** Banda Aceh.
+Asisten akademik berbasis **Python, FastAPI, dan Gemini AI** untuk membantu mahasiswa serta calon mahasiswa Universitas Bina Bangsa Getsempena (UBBG), Banda Aceh.
 
-## Fitur Utama
-- **Informasi Fakultas, Program Studi & Akreditasi UBBG** (FKIP, FSTIK, dan Sekolah Pascasarjana) — sumber: [bbg.ac.id/fakultas-dan-prodi](https://bbg.ac.id/fakultas-dan-prodi/)
-- **Informasi Pendaftaran Mahasiswa Baru (PMB / SIPENMARU)** — sumber: [camaba.bbg.ac.id](https://camaba.bbg.ac.id/prodi)
-- **Panduan Administrasi Akademik** (KRS/Opensimka, KHS, cuti kuliah, seminar proposal, sidang skripsi/tesis, surat aktif kuliah) — sumber: [baa.bbg.ac.id](https://baa.bbg.ac.id/kalender-akademik/)
-- **Kalender Akademik UBBG TA 2026/2027** — sumber: [Kalender Akademik UBBG](https://file.bbg.ac.id/cabinet/academic-calendar/Kalender-Akademik.pdf)
-- **Tanya-Jawab Umum Mahasiswa** menggunakan **Gemini AI Tool Calling**
-- **Tombol Cek Koneksi API Key** langsung di antarmuka web untuk mendeteksi error `400/401/403/429`
+## Fitur
 
-## Cara Menjalankan di Lokal
+- Chat langsung dengan Gemini AI tanpa perlu login atau membuat akun.
+- Jawaban seputar program studi, akreditasi, PMB, KRS/OPENSIMKA, kalender akademik, beasiswa, dan layanan UBBG.
+- Riwayat konteks percakapan selama sesi chat berjalan.
+- **Reset** untuk memulai topik baru tanpa menghapus pesan yang sudah tampil.
+- **Unduh** untuk menyimpan percakapan sebagai file TXT.
+- **Hapus** untuk membersihkan percakapan dari tampilan browser.
+- Tombol salin pada jawaban AI.
 
-1. **Buat virtual environment & install dependensi:**
-   ```bash
-   python -m venv .venv
-   # Windows:
-   .venv\Scripts\activate
-   # macOS / Linux:
-   source .venv/bin/activate
+Percakapan baru tidak dicatat ke tabel log chat oleh endpoint aplikasi. Tombol Hapus membersihkan percakapan yang sedang tampil di browser; data log lama dari versi sebelumnya tidak ikut dihapus.
 
-   pip install -r requirements.txt
-   ```
+## Menjalankan secara lokal
 
-2. **Siapkan file `.env`:**
-   Salin `.env.example` menjadi `.env`, lalu isi `GEMINI_API_KEY` dengan API Key dari [Google AI Studio](https://aistudio.google.com/api-keys).
+1. Buat virtual environment dengan perintah python -m venv .venv, aktifkan environment, lalu jalankan pip install -r requirements.txt.
+2. Salin file .env.example menjadi .env, lalu isi GEMINI_API_KEY dengan API key dari Google AI Studio: https://aistudio.google.com/api-keys.
+3. Jalankan server dengan python run.py. Di Windows, start_server.bat juga dapat digunakan setelah dependensi terpasang.
+4. Buka http://127.0.0.1:8000 di browser.
 
-3. **Jalankan server:**
-   ```bash
-   python run.py
-   ```
-   *(Di Windows, bisa juga klik 2× `start_server.bat` setelah menginstall `requirements.txt`.)*
+## Pengujian
 
-4. **Buka di browser:**
-   Akses `http://127.0.0.1:8000`
+Jalankan python -m unittest tests_smoke.py.
