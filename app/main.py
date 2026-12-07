@@ -7,7 +7,6 @@ from pydantic import BaseModel
 from app.auth import (
     get_announcements,
     init_db,
-    log_chat,
     login_user,
     register_user,
     verify_session_token,
@@ -129,6 +128,5 @@ async def chat(req: ChatRequest, ubbg_session: str | None = Cookie(default=None)
     history = [{"role": m.role, "content": m.content} for m in req.history]
     result = await service.chat(msg, history, user)
     if result.get("success"):
-        log_chat(user, msg, result.get("tools_used", []))
     status_code = 200 if result["success"] else 500
     return JSONResponse(content=result, status_code=status_code)
