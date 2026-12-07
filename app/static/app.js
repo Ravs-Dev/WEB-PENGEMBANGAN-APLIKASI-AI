@@ -63,7 +63,7 @@ function appendMessage(role, text) {
   const meta = document.createElement("div");
   meta.className = "msg-meta";
   const label = document.createElement("span");
-  label.textContent = role === "user" ? "Kamu" : role === "system" ? "Info" : "UBBG AI";
+  label.textContent = role === "user" ? "Kamu" : role === "system" ? "Info" : "Asisten UBBG";
   meta.appendChild(label);
   if (role === "ai") {
     const copyButton = document.createElement("button");
