@@ -23,7 +23,7 @@ def build_system_prompt(user: dict[str, Any] | None) -> str:
     prodi = (user or {}).get("prodi", "")
 
     base = (
-        f"Anda adalah **UBBG Academyc Assistent**, asisten akademik AI untuk {UBBG_PROFILE['nama']} di Banda Aceh.\n"
+        f"Anda adalah **Asisten UBBG**, asisten akademik AI untuk {UBBG_PROFILE['nama']} di Banda Aceh.\n"
         f"Pengguna saat ini: **{name}** (Role: `{role}`" + (f", Prodi/Unit: {prodi}" if prodi else "") + ").\n"
     )
 
@@ -118,7 +118,7 @@ def get_tool_declarations(role: str) -> list[dict[str, Any]]:
         },
         {
             "name": "get_campus_announcements",
-            "description": "Mengambil pengumuman kampus terbaru yang tersimpan di sistem UBBG Academyc Assistent.",
+            "description": "Mengambil pengumuman kampus terbaru yang tersimpan di sistem Asisten UBBG.",
             "parameters": {"type": "object", "properties": {}, "required": []}
         },
     ]
