@@ -1,267 +1,32 @@
 <!DOCTYPE html>
-<html lang="id" data-theme="light">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>UBBG Academyc Assistent</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/static/style.css" />
-</head>
-<body>
-  <div class="layout">
-    <!-- Sidebar Kampus & Akun -->
-    <aside id="sidebar" class="sidebar">
-      <div class="sidebar-header">
-        <div class="brand-logo">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-        </div>
-        <div>
-          <h2>UBBG Academyc</h2>
-          <p>Assistent Kampus AI</p>
-        </div>
-      </div>
-
-      <!-- Kartu Akun Pengguna -->
-      <div class="account-card">
-        <div class="account-top">
-          <div class="avatar-circle" id="userAvatar">G</div>
-          <div class="account-info">
-            <div class="account-name" id="userNameLabel">Pengunjung (Guest)</div>
-            <div class="account-role" id="userRoleLabel">Mode Umum &bull; Belum Login</div>
-          </div>
-        </div>
-        <div class="account-actions">
-          <button id="openAuthBtn" class="btn-acc" type="button">Masuk / Daftar</button>
-          <button id="logoutBtn" class="btn-acc-ghost hidden" type="button">Keluar</button>
-        </div>
-      </div>
-
-      <div class="sidebar-scroll">
-        <div class="sidebar-section">
-          <h3>Akademik &amp; Perkuliahan</h3>
-          <div class="topic-list">
-            <button class="topic-btn" data-prompt="Tampilkan semua fakultas, program studi, dan akreditasi di UBBG dalam bentuk tabel.">Daftar Fakultas &amp; Prodi UBBG</button>
-            <button class="topic-btn" data-prompt="Prodi apa saja di UBBG yang sudah terakreditasi Unggul atau Baik Sekali?">Prodi Akreditasi Unggul &amp; Baik Sekali</button>
-            <button class="topic-btn" data-prompt="Jelaskan cara pengisian KRS, melihat KHS/transkrip, dan fungsi portal OPENSIMKA UBBG.">Panduan KRS, KHS &amp; OPENSIMKA</button>
-            <button class="topic-btn" data-prompt="Bagaimana aturan pengajuan cuti kuliah, pindah prodi, atau mahasiswa pindahan di UBBG?">Cuti Kuliah &amp; Pindah Prodi</button>
-          </div>
-        </div>
-
-        <div class="sidebar-section">
-          <h3>Skripsi, Tesis &amp; BAA</h3>
-          <div class="topic-list">
-            <button class="topic-btn" data-prompt="Apa saja agenda di Kalender Akademik UBBG TA 2026/2027?">Kalender Akademik TA 2026/2027</button>
-            <button class="topic-btn" data-prompt="Bagaimana alur pendaftaran seminar proposal, sidang skripsi/tesis, dan yudisium di BAA UBBG?">Alur Sempro, Sidang &amp; Yudisium</button>
-            <button class="topic-btn" data-prompt="Bagaimana cara mengurus surat aktif kuliah dan legalisir ijazah (ambil di kampus atau kirim kurir)?">Surat Aktif Kuliah &amp; Legalisir</button>
-            <button class="topic-btn" data-prompt="Bagaimana prosedur pembuatan surat izin penelitian dan survei awal/observasi di BAA?">Surat Izin Penelitian &amp; Observasi</button>
-          </div>
-        </div>
-
-        <div class="sidebar-section">
-          <h3>PMB, Beasiswa &amp; Layanan</h3>
-          <div class="topic-list">
-            <button class="topic-btn" data-prompt="Apa saja jalur pendaftaran mahasiswa baru UBBG (Reguler, RPL, Profesi, Pascasarjana) dan info asrama?">Jalur PMB &amp; Info Asrama UBBG</button>
-            <button class="topic-btn" data-prompt="Apa saja program beasiswa yang tersedia di UBBG (KIP Kuliah, Yayasan, BPSDM, Tahfizh)?">Info Beasiswa UBBG</button>
-            <button class="topic-btn" data-prompt="Sebutkan daftar UKM dan organisasi kemahasiswaan yang ada di BIRMAS UBBG.">Daftar UKM &amp; Ormawa UBBG</button>
-            <button class="topic-btn" data-prompt="Apa saja layanan Pusat Perpustakaan UBBG dan bagaimana cara mengusulkan buku baru?">Layanan Perpustakaan UBBG</button>
-            <button class="topic-btn" data-prompt="Tampilkan pengumuman kampus terbaru yang ada di sistem saat ini.">Pengumuman Kampus Terbaru</button>
-            <button class="topic-btn" data-prompt="Berikan alamat lengkap UBBG serta kontak resmi BAA, BIRMAS, SIPENMARU, dan Perpustakaan.">Direktori Kontak Resmi Kampus</button>
-          </div>
-        </div>
-
-        <div id="adminTopicSection" class="sidebar-section hidden">
-          <h3>Khusus Admin BAA</h3>
-          <div class="topic-list">
-            <button class="topic-btn admin-btn" data-prompt="Tampilkan statistik pengguna dan jumlah interaksi chatbot UBBG saat ini.">Statistik Pengguna &amp; Chat</button>
-            <button class="topic-btn admin-btn" data-prompt="Tambahkan pengumuman kampus kategori Akademik dengan judul 'Jadwal Pengisian KRS Semester Baru' dan isi 'Mahasiswa diharapkan mengisi KRS tepat waktu melalui opensimka.bbg.ac.id.'">Terbitkan Pengumuman Demo</button>
-          </div>
-        </div>
-
-        <div class="sidebar-section">
-          <h3>Alat Bantu Mahasiswa</h3>
-          <div class="tool-buttons">
-            <button id="openIpBtn" class="tool-card-btn" type="button">Kalkulator IP / IPK</button>
-            <button id="openChecklistBtn" class="tool-card-btn" type="button">Checklist KRS &amp; Sidang</button>
-          </div>
-        </div>
-
-        <div class="sidebar-section">
-          <h3>Portal Resmi UBBG</h3>
-          <div class="link-list">
-            <a href="https://bbg.ac.id/" target="_blank" rel="noopener">Website Utama UBBG</a>
-            <a href="https://opensimka.bbg.ac.id" target="_blank" rel="noopener">Portal OPENSIMKA</a>
-            <a href="https://camaba.bbg.ac.id/prodi" target="_blank" rel="noopener">PMB / Camaba UBBG</a>
-            <a href="https://baa.bbg.ac.id/kalender-akademik/" target="_blank" rel="noopener">BAA &amp; Kalender Akademik</a>
-            <a href="https://birmas.bbg.ac.id/layanan-beasiswa/" target="_blank" rel="noopener">BIRMAS &amp; Beasiswa</a>
-            <a href="https://library.bbg.ac.id/" target="_blank" rel="noopener">Pusat Perpustakaan</a>
-          </div>
-        </div>
-      </div>
-    </aside>
-
-    <!-- Area Chat Utama -->
-    <div class="main-panel">
-      <header class="topbar">
-        <div class="topbar-left">
-          <button id="toggleSidebarBtn" class="btn-icon" type="button" title="Menu Kampus">&#9776;</button>
-          <div>
-            <h1>UBBG Academyc Assistent</h1>
-            <p class="subtitle" id="modeSubtitle">Mode Guest &bull; Login untuk pengalaman AI sesuai peran</p>
-          </div>
-        </div>
-        <div class="topbar-actions">
-          <span id="apiDot" class="status-pill"><span class="dot"></span> Belum Dicek</span>
-          <button id="testKeyBtn" class="btn-outline" type="button">Cek API Key</button>
-          <button id="themeToggleBtn" class="btn-ghost" type="button" title="Ganti Tema Terang/Gelap">Tema</button>
-          <button id="exportChatBtn" class="btn-ghost" type="button">Unduh</button>
-          <button id="clearChatBtn" class="btn-ghost" type="button">Reset</button>
-        </div>
-      </header>
-
-      <div id="statusBanner" class="status-banner hidden"></div>
-
-      <main id="chatBox" class="chat-box">
-        <div id="welcomeHero" class="welcome-hero">
-          <div class="hero-badge">Universitas Bina Bangsa Getsempena</div>
-          <h2>Selamat datang di <span>UBBG Academyc Assistent</span></h2>
-          <p>Tanyakan apa saja seputar prodi &amp; akreditasi, pendaftaran PMB, panduan KRS di OPENSIMKA, kalender akademik, skripsi, beasiswa, hingga konsultasi perkuliahan.</p>
-          <div class="hero-grid">
-            <button class="hero-card topic-btn" data-prompt="Tampilkan semua fakultas, program studi, dan akreditasi di UBBG dalam bentuk tabel.">
-              <strong>Fakultas &amp; Prodi</strong>
-              <span>Daftar lengkap FKIP, FSTIK &amp; Pascasarjana</span>
-            </button>
-            <button class="hero-card topic-btn" data-prompt="Jelaskan cara pengisian KRS, melihat KHS/transkrip, dan fungsi portal OPENSIMKA UBBG.">
-              <strong>KRS &amp; OPENSIMKA</strong>
-              <span>Panduan registrasi semester &amp; KHS</span>
-            </button>
-            <button class="hero-card topic-btn" data-prompt="Bagaimana alur pendaftaran seminar proposal, sidang skripsi/tesis, dan yudisium di BAA UBBG?">
-              <strong>Skripsi &amp; Sidang</strong>
-              <span>Alur sempro, sidang sarjana &amp; yudisium</span>
-            </button>
-            <button class="hero-card topic-btn" data-prompt="Apa saja jalur pendaftaran mahasiswa baru UBBG (Reguler, RPL, Profesi, Pascasarjana) dan info beasiswa KIP Kuliah?">
-              <strong>PMB &amp; Beasiswa</strong>
-              <span>Info jalur masuk, KIP Kuliah &amp; asrama</span>
-            </button>
-          </div>
-        </div>
-      </main>
-
-      <div class="input-dock">
-        <form id="chatForm" class="chat-input-bar">
-          <textarea
-            id="messageInput"
-            rows="1"
-            placeholder="Tulis pertanyaan akademik, skripsi, KRS, PMB, atau info UBBG..."
-            required
-          ></textarea>
-          <button id="sendBtn" type="submit" class="btn-primary" title="Kirim Pesan">
-            <span>Kirim</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-          </button>
-        </form>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal Login / Register -->
-  <div id="authModal" class="modal hidden">
-    <div class="modal-card">
-      <div class="modal-head">
-        <h3>Akun UBBG Academyc Assistent</h3>
-        <button class="modal-close" data-close="authModal" type="button">&times;</button>
-      </div>
-      <div class="modal-body">
-        <div class="auth-tabs">
-          <button id="tabLogin" class="auth-tab active" type="button">Masuk</button>
-          <button id="tabRegister" class="auth-tab" type="button">Daftar Baru</button>
-        </div>
-
-        <div id="authError" class="auth-error hidden"></div>
-
-        <form id="loginForm" class="auth-form">
-          <label>Email
-            <input id="loginEmail" type="email" placeholder="mahasiswa@bbg.ac.id" required />
-          </label>
-          <label>Password
-            <input id="loginPass" type="password" placeholder="******" required />
-          </label>
-          <button type="submit" class="btn-primary full-w">Masuk</button>
-
-          <div class="demo-box">
-            <span>Isi Cepat Akun Demo:</span>
-            <div class="demo-btns">
-              <button type="button" class="btn-ghost demo-fill" data-email="mahasiswa@bbg.ac.id" data-pass="mhs123">Mahasiswa</button>
-              <button type="button" class="btn-ghost demo-fill" data-email="camaba@bbg.ac.id" data-pass="camaba123">Camaba</button>
-              <button type="button" class="btn-ghost demo-fill" data-email="admin@bbg.ac.id" data-pass="admin123">Admin BAA</button>
-            </div>
-          </div>
-        </form>
-
-        <form id="registerForm" class="auth-form hidden">
-          <label>Nama Lengkap
-            <input id="regName" type="text" placeholder="Nama lengkap kamu" required />
-          </label>
-          <label>Email
-            <input id="regEmail" type="email" placeholder="nama@bbg.ac.id" required />
-          </label>
-          <label>Peran Akun
-            <select id="regRole">
-              <option value="mahasiswa">Mahasiswa Aktif UBBG</option>
-              <option value="camaba">Calon Mahasiswa (Camaba)</option>
-            </select>
-          </label>
-          <label>Program Studi / Peminatan (Opsional)
-            <input id="regProdi" type="text" placeholder="Contoh: S1 Ilmu Komputer" />
-          </label>
-          <label>Password (min. 6 karakter)
-            <input id="regPass" type="password" minlength="6" required />
-          </label>
-          <button type="submit" class="btn-primary full-w">Daftar &amp; Masuk</button>
-        </form>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal Kalkulator IPK -->
-  <div id="ipModal" class="modal hidden">
-    <div class="modal-card">
-      <div class="modal-head">
-        <h3>Kalkulator IP Semester / IPK</h3>
-        <button class="modal-close" data-close="ipModal" type="button">&times;</button>
-      </div>
-      <div class="modal-body">
-        <div id="courseRows" class="course-rows"></div>
-        <button id="addCourseBtn" class="btn-outline" type="button">+ Tambah Mata Kuliah</button>
-        <div class="ip-result">
-          Total SKS: <strong id="totalSks">0</strong> &bull; Perkiraan IP: <strong id="ipScore">0.00</strong>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal Checklist Akademik -->
-  <div id="checklistModal" class="modal hidden">
-    <div class="modal-card">
-      <div class="modal-head">
-        <h3>Checklist Administrasi Mahasiswa UBBG</h3>
-        <button class="modal-close" data-close="checklistModal" type="button">&times;</button>
-      </div>
-      <div class="modal-body checklist-body">
-        <h4>Persiapan Pengisian KRS (OPENSIMKA)</h4>
-        <label><input type="checkbox" /> Pembayaran SPP Tahap I selesai sesuai Kalender Akademik</label>
-        <label><input type="checkbox" /> Konsultasi rencana mata kuliah dengan Dosen Wali</label>
-        <label><input type="checkbox" /> Input KRS online di opensimka.bbg.ac.id &amp; cek masa revisi KRS</label>
-
-        <h4>Persiapan Seminar Proposal / Sidang Skripsi</h4>
-        <label><input type="checkbox" /> Naskah disetujui dosen pembimbing</label>
-        <label><input type="checkbox" /> Surat izin penelitian / observasi (jika diperlukan) melalui BAA</label>
-        <label><input type="checkbox" /> Daftar sesuai jadwal pendaftaran di laman baa.bbg.ac.id</label>
-      </div>
-    </div>
-  </div>
-
-  <script src="/static/app.js"></script>
-</body>
-</html>
+<html lang="id"><head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#f5f8fc" /><title>UBBG AI Assistant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/static/style.css" /></head>
+<body><div class="app-shell">
+<header class="topbar">
+<a class="brand" href="/" aria-label="UBBG AI Assistant"><span class="brand-mark" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+</span><span class="brand-copy"><strong>UBBG AI</strong><small>Asisten Akademik</small></span></a>
+<div class="chat-actions" aria-label="Aksi percakapan">
+<button id="resetChatBtn" class="action-btn" type="button" title="Mulai topik baru tanpa menghapus pesan lama"><span aria-hidden="true">↻</span> Reset</button>
+<button id="downloadChatBtn" class="action-btn" type="button" title="Unduh percakapan sebagai file teks"><span aria-hidden="true">↓</span> Unduh</button>
+<button id="deleteChatBtn" class="action-btn danger" type="button" title="Hapus seluruh percakapan dari tampilan"><span aria-hidden="true">⌫</span> Hapus</button>
+</div></header>
+<main class="chat-layout">
+<section id="chatBox" class="chat-box" aria-live="polite" aria-label="Percakapan dengan UBBG AI">
+<div id="welcomeHero" class="welcome-hero"><div class="welcome-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none">
+<path d="M24 5 28.5 17 40 12.5 35.5 24 43 31 30 32.5 24 43 17.5 32.5 5 31 13 24 8.5 12.5 20 17 24 5Z" fill="currentColor" opacity=".14"/>
+<path d="M24 11 27.2 19.8 36 16.5 32.7 25.3 38.5 30.5 28.8 31.7 24 39.5 19.2 31.7 9.5 30.5 15.3 25.3 12 16.5 20.8 19.8 24 11Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+<circle cx="24" cy="25" r="3.5" stroke="currentColor" stroke-width="1.7"/></svg></div>
+<p class="eyebrow">UBBG AI ASSISTANT</p><h1>Ada yang bisa dibantu?</h1>
+<p class="welcome-description">Tanyakan apa saja seputar perkuliahan, KRS, OPENSIMKA, program studi, beasiswa, PMB, dan informasi akademik UBBG.</p></div>
+</section>
+<footer class="input-dock"><form id="chatForm" class="chat-input-bar">
+<textarea id="messageInput" rows="1" placeholder="Ketik pesan untuk UBBG AI..." aria-label="Tulis pesan" required></textarea>
+<button id="sendBtn" class="send-btn" type="submit" title="Kirim pesan"><span>Kirim</span>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4 20-7Z"/><path d="M22 2 11 13"/></svg></button>
+</form><p class="input-hint">Enter untuk mengirim · Shift + Enter untuk baris baru</p></footer>
+</main></div><script src="/static/app.js"></script></body></html>
