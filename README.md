@@ -1,4 +1,4 @@
-# UBBG AI Assistant
+# Asisten UBBG
 
 Asisten akademik berbasis Python, FastAPI, dan Gemini AI untuk membantu mahasiswa serta calon mahasiswa Universitas Bina Bangsa Getsempena (UBBG).
 
