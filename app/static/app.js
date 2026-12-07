@@ -2,13 +2,9 @@ const chatBox = document.getElementById("chatBox");
 const chatForm = document.getElementById("chatForm");
 const messageInput = document.getElementById("messageInput");
 const sendBtn = document.getElementById("sendBtn");
-const resetChatBtn = document.getElementById("resetChatBtn");
-const downloadChatBtn = document.getElementById("downloadChatBtn");
-const deleteChatBtn = document.getElementById("deleteChatBtn");
 const welcomeHero = document.getElementById("welcomeHero");
 
 let history = [];
-let transcript = [];
 let activeController = null;
 let loadingElement = null;
 
@@ -83,7 +79,6 @@ function appendMessage(role, text) {
   wrapper.appendChild(meta);
   chatBox.appendChild(wrapper);
   chatBox.scrollTop = chatBox.scrollHeight;
-  transcript.push({ role: role, text: text });
 }
 function stopPendingRequest() {
   if (activeController) { activeController.abort(); activeController = null; }
@@ -139,37 +134,5 @@ messageInput.addEventListener("input", () => {
   messageInput.style.height = "auto";
   messageInput.style.height = Math.min(messageInput.scrollHeight, 150) + "px";
 });
-resetChatBtn.addEventListener("click", () => {
-  stopPendingRequest();
-  history = [];
-  appendMessage("system", "Konteks AI sudah direset. Pesan berikutnya dimulai sebagai topik baru. Pesan lama tetap ditampilkan.");
-  messageInput.focus();
-});
-downloadChatBtn.addEventListener("click", () => {
-  if (transcript.length === 0) { alert("Belum ada percakapan untuk diunduh."); return; }
-  const content = transcript.map((item) => {
-    const speaker = item.role === "user" ? "Kamu" : item.role === "system" ? "Info Sistem" : "UBBG AI";
-    return speaker + "\n" + item.text;
-  }).join("\n\n----------------------------------------\n\n");
-  const file = new Blob([content], { type: "text/plain;charset=utf-8" });
-  const url = URL.createObjectURL(file);
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = "percakapan-ubbg-ai.txt";
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-});
-deleteChatBtn.addEventListener("click", () => {
-  if (transcript.length === 0) { alert("Belum ada percakapan yang bisa dihapus."); return; }
-  if (!window.confirm("Hapus seluruh percakapan yang tampil saat ini?")) return;
-  stopPendingRequest();
-  history = [];
-  transcript = [];
-  chatBox.querySelectorAll(".msg").forEach((message) => message.remove());
-  welcomeHero.classList.remove("hidden");
-  messageInput.value = "";
-  messageInput.focus();
-});
+
 messageInput.focus();
