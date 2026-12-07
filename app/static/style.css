@@ -8,9 +8,9 @@ body{overflow:hidden;background:var(--page);color:var(--text);font-family:"Plus 
 button,textarea{font:inherit}button{cursor:pointer}.app-shell{width:100%;height:100dvh;display:flex;flex-direction:column}
 .topbar{min-height:76px;padding:12px clamp(16px,4vw,52px);display:flex;align-items:center;justify-content:space-between;gap:18px;background:var(--surface);border-bottom:1px solid var(--border)}
 .brand{display:inline-flex;align-items:center;gap:11px;color:inherit;text-decoration:none}
-.brand-mark{width:42px;height:42px;display:grid;place-items:center;color:#fff;border-radius:13px;background:linear-gradient(145deg,#b7795b,#80503f);box-shadow:0 7px 18px rgba(154,98,73,.16)}
-.brand-mark svg{width:23px;height:23px}.brand-copy{display:flex;flex-direction:column;gap:2px}
-.brand-copy strong{font-size:.98rem;font-weight:800;letter-spacing:-.03em}.brand-copy small{color:var(--muted);font-size:.72rem}
+.brand-mark{width:44px;height:44px;display:grid;place-items:center;flex-shrink:0;background:transparent;border-radius:0;box-shadow:none}
+.brand-mark img{width:100%;height:100%;object-fit:contain;display:block}.brand-copy{display:flex;flex-direction:column;gap:2px}
+.brand-copy strong{font-size:.98rem;font-weight:800;letter-spacing:-.03em}
 .chat-actions{display:flex;align-items:center;gap:8px}
 .action-btn{min-height:37px;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0 12px;color:#536176;background:var(--surface);border:1px solid var(--border);border-radius:10px;font-size:.8rem;font-weight:650;transition:background .15s,border-color .15s,transform .15s}
 .action-btn span{font-size:1rem;line-height:1}.action-btn:hover{background:var(--surface-soft);border-color:#bdcbd9;transform:translateY(-1px)}
@@ -18,8 +18,8 @@ button,textarea{font:inherit}button{cursor:pointer}.app-shell{width:100%;height:
 .chat-layout{width:100%;max-width:1100px;min-height:0;height:100%;margin:0 auto;display:flex;flex:1;flex-direction:column}
 .chat-box{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:18px;padding:32px clamp(16px,5vw,56px) 24px;scroll-behavior:smooth}
 .welcome-hero{width:min(100%,650px);margin:auto;padding:24px 12px 48px;text-align:center}
-.welcome-icon{width:76px;height:76px;display:grid;place-items:center;margin:0 auto 22px;color:var(--primary);border:1px solid rgba(154,98,73,.13);border-radius:25px;background:#f3ebe4}
-.welcome-icon svg{width:48px;height:48px}.eyebrow{margin-bottom:10px;color:var(--primary);font-size:.72rem;font-weight:800;letter-spacing:.16em}
+.welcome-icon{width:88px;height:88px;display:grid;place-items:center;margin:0 auto 22px;background:transparent}
+.welcome-icon img{width:100%;height:100%;object-fit:contain;display:block}.eyebrow{margin-bottom:10px;color:var(--primary);font-size:.72rem;font-weight:800;letter-spacing:.16em}
 .welcome-hero h1{margin-bottom:12px;color:var(--text);font-size:clamp(1.65rem,4vw,2.35rem);font-weight:800;letter-spacing:-.055em}
 .welcome-description{max-width:570px;margin:0 auto;color:var(--muted);font-size:.94rem;line-height:1.8}.hidden{display:none!important}
 .msg{width:fit-content;max-width:min(82%,760px);display:flex;flex-direction:column;gap:6px;animation:appear .2s ease}
@@ -49,9 +49,9 @@ button,textarea{font:inherit}button{cursor:pointer}.app-shell{width:100%;height:
 @keyframes appear{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
 @keyframes bounce{0%,80%,100%{opacity:.45;transform:translateY(0)}40%{opacity:1;transform:translateY(-4px)}}
 @media(max-width:640px){
-.topbar{min-height:68px;padding:10px 13px;gap:10px}.brand-mark{width:38px;height:38px}.brand-copy strong{font-size:.88rem}.brand-copy small{font-size:.66rem}
+.topbar{min-height:68px;padding:10px 13px;gap:10px}.brand-mark{width:38px;height:38px}.brand-copy strong{font-size:.88rem}
 .chat-actions{gap:5px}.action-btn{min-height:34px;padding:0 8px;gap:4px;font-size:.72rem}.action-btn span{font-size:.86rem}
-.chat-box{padding:22px 13px 18px}.welcome-hero{padding:16px 5px 34px}.welcome-icon{width:66px;height:66px;border-radius:21px}
+.chat-box{padding:22px 13px 18px}.welcome-hero{padding:16px 5px 34px}.welcome-icon{width:72px;height:72px}
 .welcome-description{font-size:.84rem}.msg{max-width:94%}.bubble{padding:11px 13px;font-size:.86rem}
 .input-dock{padding:9px 12px 13px}.chat-input-bar{gap:8px;padding:7px 8px 7px 13px;border-radius:14px}
 .chat-input-bar textarea{font-size:.86rem}.send-btn{min-width:76px;height:39px;font-size:.76rem}
