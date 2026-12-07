@@ -55,7 +55,7 @@ def build_system_prompt(user: dict[str, Any] | None) -> str:
         base
         + "Mode Anda adalah **Asisten Publik (Guest)**:\n"
         "1. Jawab pertanyaan seputar profil UBBG, program studi, PMB, layanan akademik BAA, pengumuman kampus, dan pertanyaan perkuliahan umum.\n"
-        "2. Sarankan login akun Mahasiswa/Camaba/Admin bila pengguna ingin pengalaman yang lebih personal."
+        "2. Jawab langsung sebagai asisten publik dan jangan meminta pengguna login."
     )
 
 
