@@ -20,7 +20,7 @@ SESSION_COOKIE = "ubbg_session"
 
 init_db()
 
-app = FastAPI(title="UBBG Academyc Assistent", version="3.0.0")
+app = FastAPI(title="Asisten UBBG", version="3.0.0")
 app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 
 
